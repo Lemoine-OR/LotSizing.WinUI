@@ -36,11 +36,19 @@ pick_linux() {
   sleep 1
   if [[ "$title" == 'Dossier de la copie' ]]; then
     # Select the newly used directory from Recent.
-    xdotool mousemove --window "$window" 210 83 click 1
+    xdotool mousemove --window "$window" 210 83 click --repeat 2 1
     sleep 1
     import -window "$window" "$screenshot"
     eval "$(xdotool getwindowgeometry --shell "$window")"
     xdotool mousemove --window "$window" "$((WIDTH-48))" "$((HEIGHT-23))" click 1
+    sleep 1
+    if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
+      xdotool key --clearmodifiers alt+s
+      sleep 1
+    fi
+    if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
+      import -window "$window" "$output/gtk-after-confirm.png"
+    fi
   else
     xdotool type --clearmodifiers --delay 35 "$path"
     sleep 0.5
