@@ -29,20 +29,27 @@ pick_linux() {
   sleep 1
   xdotool key --clearmodifiers ctrl+l
   sleep 1
-  xdotool type --clearmodifiers --delay 35 "$path"
-  sleep 0.5
-  import -window "$window" "$screenshot"
-  xdotool key --clearmodifiers Return
   if [[ "$title" == 'Dossier de la copie' ]]; then
+    # Navigate to the parent, then select the folder in the GTK list.
+    xdotool type --clearmodifiers --delay 35 "$(dirname "$path")/"
+    xdotool key --clearmodifiers Return
     sleep 2
-    if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
-      eval "$(xdotool getwindowgeometry --shell "$window")"
-      xdotool mousemove --window "$window" "$((WIDTH-48))" "$((HEIGHT-23))" click 1
-      sleep 1
-      if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
-        xdotool key --clearmodifiers Return
-      fi
-    fi
+    xdotool key --clearmodifiers Escape
+    xdotool mousemove --window "$window" 300 180 click 1
+    xdotool key --clearmodifiers ctrl+f
+    xdotool type --clearmodifiers --delay 100 "$(basename "$path")"
+    sleep 3
+    import -window "$window" "$screenshot"
+    xdotool mousemove --window "$window" 235 85 click 1
+    sleep 1
+    import -window "$window" "$output/selecteur-dossier-selection.png"
+    eval "$(xdotool getwindowgeometry --shell "$window")"
+    xdotool mousemove --window "$window" "$((WIDTH-48))" "$((HEIGHT-23))" click 1
+  else
+    xdotool type --clearmodifiers --delay 35 "$path"
+    sleep 0.5
+    import -window "$window" "$screenshot"
+    xdotool key --clearmodifiers Return
   fi
 }
 
