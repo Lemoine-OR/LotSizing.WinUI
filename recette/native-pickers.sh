@@ -33,6 +33,17 @@ pick_linux() {
   sleep 0.5
   import -window "$window" "$screenshot"
   xdotool key --clearmodifiers Return
+  if [[ "$title" == 'Dossier de la copie' ]]; then
+    sleep 2
+    if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
+      eval "$(xdotool getwindowgeometry --shell "$window")"
+      xdotool mousemove --window "$window" "$((WIDTH-48))" "$((HEIGHT-23))" click 1
+      sleep 1
+      if xdotool search --onlyvisible --name "$title" | grep -Fxq "$window"; then
+        xdotool key --clearmodifiers Return
+      fi
+    fi
+  fi
 }
 
 pick_macos() {
