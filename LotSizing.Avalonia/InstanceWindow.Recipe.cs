@@ -18,7 +18,11 @@ internal sealed partial class InstanceWindow
             RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
             if (Content is ScrollViewer viewport)
                 viewport.Background = Avalonia.Media.Brushes.White;
-            LoadInstance(source);
+            Directory.CreateDirectory(output);
+            File.WriteAllText(Path.Combine(output, "picker-open.ready"), "");
+            await Open();
+            if (sourcePath is null || Path.GetFullPath(sourcePath) != Path.GetFullPath(source))
+                throw new InvalidOperationException($"Le sélecteur n’a pas ouvert l’instance attendue : {status.Text}");
             var row = demands.Items.OfType<Demand>().Single(item => item.Label == "Dépôt Paris · Kit Atlas");
             demands.SelectedItem = row;
             periods.SelectedIndex = 0;
@@ -30,8 +34,11 @@ internal sealed partial class InstanceWindow
             if (!save.IsEnabled || SelectedCell?.Value != expected)
                 throw new InvalidOperationException($"La saisie ou la validation a échoué : {status.Text}");
 
-            Directory.CreateDirectory(output);
-            var path = SaveCopy(output);
+            File.WriteAllText(Path.Combine(output, "picker-save.ready"), "");
+            await Save();
+            var path = Path.Combine(output, Path.GetFileNameWithoutExtension(source) + " - copie.xml");
+            if (!File.Exists(path) || changed)
+                throw new InvalidOperationException($"Le sélecteur n’a pas enregistré la copie attendue : {status.Text}");
             var copy = GuidedInstanceDocument.Load(path);
             var savedQuantity = copy.Root.Descendants("demand")
                 .Single(x => (string?)x.Attribute("itemId") == "100" && (string?)x.Attribute("distributionCenterId") == "20")

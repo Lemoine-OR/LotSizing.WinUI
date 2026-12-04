@@ -13,10 +13,10 @@ jobs:
         include:
           - runner: ubuntu-24.04
             platform: linux
-            quantity: 124
+            quantity: 127
           - runner: macos-15-intel
             platform: macos
-            quantity: 125
+            quantity: 128
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 12
     steps:
@@ -29,22 +29,23 @@ jobs:
           global-json-file: global.json
       - name: Install Linux display dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libice6 libsm6 libx11-6 libxrandr2 libxi6 libfontconfig1
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libice6 libsm6 libx11-6 libxrandr2 libxi6 libfontconfig1 xdotool imagemagick xdg-desktop-portal-gtk dbus-x11
       - name: Run native Avalonia window
         shell: bash
         run: |
           set -euo pipefail
           dotnet build LotSizing.Avalonia -c Release
-          mkdir -p "$RUNNER_TEMP/recette"
-          command=(dotnet LotSizing.Avalonia/bin/Release/net10.0/LotSizing.Avalonia.dll --recette "$PWD/recette/multi-sites.xml" "$RUNNER_TEMP/recette" ${{ matrix.quantity }})
           if [[ "${{ runner.os }}" == Linux ]]; then
-            xvfb-run -a -s '-screen 0 1280x900x24' "${command[@]}"
+            xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c '
+              export XDG_CURRENT_DESKTOP=GNOME
+              dbus-update-activation-environment DISPLAY XDG_CURRENT_DESKTOP
+              bash recette/native-pickers.sh linux "$1"
+            ' _ ${{ matrix.quantity }}
           else
-            "${command[@]}"
+            bash recette/native-pickers.sh macos ${{ matrix.quantity }}
           fi
-          test -s "$RUNNER_TEMP/recette/avalonia.png"
-          cat "$RUNNER_TEMP/recette/recette.txt"
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: recette-${{ matrix.platform }}
           path: ${{ runner.temp }}/recette
