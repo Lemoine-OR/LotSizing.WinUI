@@ -36,11 +36,12 @@ jobs:
           set -euo pipefail
           dotnet build LotSizing.Avalonia -c Release
           mkdir -p "$RUNNER_TEMP/recette"
-          prefix=()
+          command=(dotnet LotSizing.Avalonia/bin/Release/net10.0/LotSizing.Avalonia.dll --recette "$PWD/recette/multi-sites.xml" "$RUNNER_TEMP/recette" ${{ matrix.quantity }})
           if [[ "${{ runner.os }}" == Linux ]]; then
-            prefix=(xvfb-run -a -s '-screen 0 1280x900x24')
+            xvfb-run -a -s '-screen 0 1280x900x24' "${command[@]}"
+          else
+            "${command[@]}"
           fi
-          "${prefix[@]}" dotnet LotSizing.Avalonia/bin/Release/net10.0/LotSizing.Avalonia.dll --recette "$PWD/recette/multi-sites.xml" "$RUNNER_TEMP/recette" ${{ matrix.quantity }}
           test -s "$RUNNER_TEMP/recette/avalonia.png"
           cat "$RUNNER_TEMP/recette/recette.txt"
       - uses: actions/upload-artifact@v7

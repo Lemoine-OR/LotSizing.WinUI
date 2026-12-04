@@ -15,6 +15,9 @@ internal sealed partial class InstanceWindow
     {
         try
         {
+            RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
+            if (Content is ScrollViewer viewport)
+                viewport.Background = Avalonia.Media.Brushes.White;
             LoadInstance(source);
             var row = demands.Items.OfType<Demand>().Single(item => item.Label == "Dépôt Paris · Kit Atlas");
             demands.SelectedItem = row;
@@ -43,7 +46,7 @@ internal sealed partial class InstanceWindow
             var pixels = new PixelSize((int)Math.Ceiling(view.Bounds.Width), (int)Math.Ceiling(view.Bounds.Height));
             using var bitmap = new RenderTargetBitmap(pixels, new Vector(96, 96));
             bitmap.Render(view);
-            bitmap.Save(Path.Combine(output, "avalonia.png"));
+            bitmap.Save(Path.Combine(output, "avalonia.png"), PngBitmapEncoderOptions.Default);
             File.WriteAllText(Path.Combine(output, "recette.txt"),
                 $"{System.Runtime.InteropServices.RuntimeInformation.OSDescription}\nDépôt Paris · Kit Atlas · Période 1 : 120 → {savedQuantity}\nValidation et réouverture réussies.\n");
             desktop.Shutdown();
