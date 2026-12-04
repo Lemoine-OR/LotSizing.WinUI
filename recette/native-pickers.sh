@@ -25,12 +25,14 @@ pick_linux() {
   local title=$1 path=$2 screenshot=$3
   local window
   window=$(timeout 25s xdotool search --sync --onlyvisible --name "$title" | head -n 1)
-  xdotool windowfocus --sync "$window"
+  xdotool windowactivate --sync "$window"
+  sleep 1
+  xdotool key --clearmodifiers ctrl+l
+  sleep 1
+  xdotool type --clearmodifiers --delay 35 "$path"
   sleep 0.5
   import -window "$window" "$screenshot"
-  xdotool key ctrl+l
-  xdotool type --clearmodifiers "$path"
-  xdotool key Return
+  xdotool key --clearmodifiers Return
 }
 
 pick_macos() {

@@ -29,7 +29,7 @@ jobs:
           global-json-file: global.json
       - name: Install Linux display dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libice6 libsm6 libx11-6 libxrandr2 libxi6 libfontconfig1 xdotool imagemagick xdg-desktop-portal-gtk dbus-x11
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libice6 libsm6 libx11-6 libxrandr2 libxi6 libfontconfig1 openbox xdotool imagemagick xdg-desktop-portal-gtk dbus-x11
       - name: Run native Avalonia window
         shell: bash
         run: |
@@ -39,6 +39,8 @@ jobs:
             xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c '
               export XDG_CURRENT_DESKTOP=GNOME
               dbus-update-activation-environment DISPLAY XDG_CURRENT_DESKTOP
+              openbox >/dev/null 2>&1 &
+              sleep 1
               bash recette/native-pickers.sh linux "$1"
             ' _ ${{ matrix.quantity }}
           else
