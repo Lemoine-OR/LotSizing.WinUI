@@ -1,0 +1,8 @@
+These SVG equation images were generated with MathJax 4.1.3 and
+@mathjax/mathjax-newcm-font 4.1.3. The application ships the generated
+vector images and does not load MathJax scripts at runtime.
+
+MathJax: https://github.com/mathjax/MathJax
+MathJax font package: https://github.com/mathjax/MathJax-fonts
+Both npm packages declare Apache-2.0. See MathJax-LICENSE.txt.
+

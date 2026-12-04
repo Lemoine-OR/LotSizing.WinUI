@@ -1,0 +1,3 @@
+[submodule "dependencies/LotSizingDataModel"]
+	path = dependencies/LotSizingDataModel
+	url = https://github.com/Lemoine-OR/LotSizingDataModel.git

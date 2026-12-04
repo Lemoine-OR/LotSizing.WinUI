@@ -1,0 +1,99 @@
+<UserControl
+    x:Class="LotSizing.Desktop.GuidedEntry"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{ThemeResource LayerFillColorDefaultBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer MaxWidth="1140" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+            <StackPanel Padding="32,20,32,24" Spacing="16">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Nouvelle instance" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                    <TextBlock x:Name="StepCaption" Style="{StaticResource BodyLargeTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+                <ListView x:Name="Steps" SelectionMode="Single" SelectionChanged="OnStepChanged"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedIndex="0">
+                    <ListView.ItemsPanel><ItemsPanelTemplate><ItemsStackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListView.ItemsPanel>
+                    <ListViewItem AutomationProperties.Name="Étape 1, Horizon"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Calendar"/><TextBlock Text="Horizon"/></StackPanel></ListViewItem>
+                    <ListViewItem AutomationProperties.Name="Étape 2, Articles"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="List"/><TextBlock Text="Articles"/></StackPanel></ListViewItem>
+                    <ListViewItem AutomationProperties.Name="Étape 3, Centres"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="MapPin"/><TextBlock Text="Centres"/></StackPanel></ListViewItem>
+                    <ListViewItem AutomationProperties.Name="Étape 4, Demandes"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="AllApps"/><TextBlock Text="Demandes"/></StackPanel></ListViewItem>
+                </ListView>
+                <Border x:Name="HorizonCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="18,12">
+                    <StackPanel x:Name="Planning" Spacing="10">
+                        <TextBlock Text="Paramètres de planification" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBox x:Name="DraftName" Header="Nom de l’instance" PlaceholderText="Ex. Planification usine Nord" MaxWidth="440" HorizontalAlignment="Left" />
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <SymbolIcon Symbol="Contact" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="Auteurs" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBox x:Name="DraftAuthor" Header="Auteur, organisme ou outil"
+                                     PlaceholderText="Crédit de l’instance (facultatif)" MaxWidth="440" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="ItemsCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="18,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Articles" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <StackPanel x:Name="ItemsRows" Spacing="6" />
+                        <Button Content="Ajouter un article" Click="AddItem" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="CentersCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="18,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Centres de distribution" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <StackPanel x:Name="CenterRows" Spacing="6" />
+                        <Button Content="Ajouter un centre" Click="AddCenter" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="DemandsCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="18,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Demandes par période" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="Une ligne par article, centre et période. Pour une série saisie, les autres périodes valent zéro."
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <ComboBox x:Name="DemandCenter" Header="Centre de distribution" MinWidth="240"
+                                  SelectionChanged="OnDemandCenterChanged" />
+                        <TextBlock x:Name="DemandScopeHint" TextWrapping="Wrap" />
+                        <StackPanel x:Name="DemandRows" Spacing="6" />
+                        <Button x:Name="AddScopedDemand" Content="Ajouter une demande pour ce centre" Click="AddDemand" IsEnabled="False" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+            <Grid MaxWidth="1140" Padding="32,10" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <InfoBar x:Name="Summary" IsOpen="True" IsClosable="False"
+                         Message="Les données saisies restent dans cette fenêtre." />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                    <Button x:Name="PreviousStep" Content="Précédent" Click="MovePrevious" />
+                    <Button x:Name="NextStep" Content="Continuer" Click="MoveNext" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="ValidateDraft" Content="Vérifier" Click="ValidateEntry" Visibility="Collapsed" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="SaveDraft" Content="Enregistrer le XML" Click="SaveEntry" IsEnabled="False" Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+
+
+
+

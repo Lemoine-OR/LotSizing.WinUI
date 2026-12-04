@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Éditeur XML</title>
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="editor.bundle.js"></script>
+</head>
+<body>
+  <div class="toolbar" role="group" aria-label="Repli du XML">
+    <button id="fold-all" type="button">Tout replier</button>
+    <button id="unfold-all" type="button">Tout déplier</button>
+  </div>
+  <div id="editor"></div>
+</body>
+</html>

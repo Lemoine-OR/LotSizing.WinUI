@@ -1,0 +1,301 @@
+<Window
+    x:Class="LotSizing.Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LotSizing.Desktop"
+    Title="LotSizing">
+    <NavigationView x:Name="Navigation" IsSettingsVisible="False" IsBackButtonVisible="Collapsed"
+                    PaneDisplayMode="Left" OpenPaneLength="220" IsPaneToggleButtonVisible="True"
+                    SelectionChanged="OnNavigationChanged" ItemInvoked="OnNavigationInvoked">
+        <NavigationView.KeyboardAccelerators>
+            <KeyboardAccelerator Key="F1" Invoked="OnHelpKey" />
+        </NavigationView.KeyboardAccelerators>
+        <NavigationView.PaneHeader>
+            <StackPanel Margin="12,8,12,12" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Background="#315AAB" CornerRadius="9" Width="32" Height="32"><FontIcon Glyph="&#xE9D9;" FontSize="17" Foreground="White" /></Border>
+                    <TextBlock Text="LotSizing" Style="{StaticResource SubtitleTextBlockStyle}" />
+                </StackPanel>
+                <ComboBox x:Name="LanguagePicker" SelectionChanged="OnLanguageChanged"
+                          AutomationProperties.Name="Langue / Language" HorizontalAlignment="Stretch">
+                    <ComboBoxItem AutomationProperties.Name="Français">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Width="22" Height="14" VerticalAlignment="Center">
+                                <Canvas Width="30" Height="20">
+                                    <Rectangle Width="10" Height="20" Fill="#002395" />
+                                    <Rectangle Width="10" Height="20" Canvas.Left="10" Fill="White" />
+                                    <Rectangle Width="10" Height="20" Canvas.Left="20" Fill="#ED2939" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="Français" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ComboBoxItem>
+                    <ComboBoxItem AutomationProperties.Name="English">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Width="22" Height="14" VerticalAlignment="Center">
+                                <Canvas Width="30" Height="20" Background="#012169">
+                                    <Path Data="M 0,0 L 30,20 M 30,0 L 0,20" Stroke="White" StrokeThickness="4" />
+                                    <Path Data="M 0,0 L 30,20 M 30,0 L 0,20" Stroke="#C8102E" StrokeThickness="2" />
+                                    <Path Data="M 15,0 L 15,20 M 0,10 L 30,10" Stroke="White" StrokeThickness="6" />
+                                    <Path Data="M 15,0 L 15,20 M 0,10 L 30,10" Stroke="#C8102E" StrokeThickness="3.5" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="English" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ComboBoxItem>
+                    <ComboBoxItem AutomationProperties.Name="Deutsch">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Width="22" Height="14" VerticalAlignment="Center">
+                                <Canvas Width="30" Height="20">
+                                    <Rectangle Width="30" Height="7" Fill="Black" />
+                                    <Rectangle Width="30" Height="7" Canvas.Top="7" Fill="#DD0000" />
+                                    <Rectangle Width="30" Height="6" Canvas.Top="14" Fill="#FFCE00" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="Deutsch" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ComboBoxItem>
+                    <ComboBoxItem AutomationProperties.Name="Italiano">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Viewbox Width="22" Height="14" VerticalAlignment="Center">
+                                <Canvas Width="30" Height="20">
+                                    <Rectangle Width="10" Height="20" Fill="#009246" />
+                                    <Rectangle Width="10" Height="20" Canvas.Left="10" Fill="White" />
+                                    <Rectangle Width="10" Height="20" Canvas.Left="20" Fill="#CE2B37" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="Italiano" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ComboBoxItem>
+                </ComboBox>
+                <TextBlock x:Name="LanguageStatus" Visibility="Collapsed" TextWrapping="Wrap" />
+            </StackPanel>
+        </NavigationView.PaneHeader>
+        <NavigationView.MenuItems>
+            <NavigationViewItem x:Name="HomeItem" Content="Accueil" Icon="Home" Tag="home" />
+            <NavigationViewItem x:Name="DraftItem" Content="Saisie guidée" Icon="Edit" Tag="draft" />
+            <NavigationViewItem x:Name="ImportItem" Content="Instance importée" Icon="OpenFile" Tag="import" />
+            <NavigationViewItem x:Name="CopyItem" Content="Modifier la copie" Icon="Edit" Tag="copy" Visibility="Collapsed" />
+            <NavigationViewItem x:Name="DiagnosticsItem" Content="Cohérence des données" Icon="Accept" SelectsOnInvoked="False" Visibility="Collapsed" />
+            <NavigationViewItem Content="Modèle mathématique" Icon="Calculator" Tag="math" />
+            <NavigationViewItem Content="Éditeur XML" Icon="Document" Tag="xml" />
+            <NavigationViewItem x:Name="HelpItem" Content="Aide" Icon="Help" Tag="help" />
+        </NavigationView.MenuItems>
+        <NavigationView.PaneFooter>
+            <Border x:Name="InstitutionLogos" Margin="12,8,12,12" Padding="0,8,0,0" BorderThickness="0,1,0,0"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                <Grid ColumnSpacing="6">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Background="White" CornerRadius="6" Padding="5,4">
+                        <HyperlinkButton NavigateUri="https://www.imt-atlantique.fr/" Padding="0" HorizontalAlignment="Stretch"
+                                         AutomationProperties.Name="Site officiel d’IMT Atlantique" ToolTipService.ToolTip="Site officiel d’IMT Atlantique">
+                            <Image Source="ms-appx:///Assets/Institution/imtatlantique.png" Height="33" Stretch="Uniform" />
+                        </HyperlinkButton>
+                    </Border>
+                    <Border Grid.Column="1" Background="#102A4C" CornerRadius="6" Padding="6,4">
+                        <HyperlinkButton NavigateUri="https://www.ls2n.fr/" Padding="0" HorizontalAlignment="Stretch"
+                                         AutomationProperties.Name="Site officiel du LS2N" ToolTipService.ToolTip="Site officiel du LS2N">
+                            <Image Source="ms-appx:///Assets/Institution/ls2n-winui.svg" Height="33" Stretch="Uniform" />
+                        </HyperlinkButton>
+                    </Border>
+                </Grid>
+            </Border>
+        </NavigationView.PaneFooter>
+        <Grid x:Name="Workspace" SizeChanged="OnHelpLayout">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="HelpRail" Width="0" /></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition x:Name="HelpShelf" Height="0" /></Grid.RowDefinitions>
+            <Grid Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <ScrollViewer x:Name="HomeView" MaxWidth="1000" VerticalScrollBarVisibility="Auto"
+                          HorizontalContentAlignment="Stretch" HorizontalScrollMode="Disabled">
+                <StackPanel Padding="40,38,40,32" Spacing="24">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Name="WorkspaceCaption" Text="Espace de travail" Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock x:Name="WorkspaceTitle" Text="Instances de planification" Style="{StaticResource TitleLargeTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="WorkspaceDescription" Text="Préparez vos données de lot-sizing avant de les utiliser dans un modèle de planification."
+                                   Style="{StaticResource BodyLargeTextBlockStyle}" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="12" Padding="24">
+                        <StackPanel Spacing="8">
+                            <FontIcon Glyph="&#xE9D9;" HorizontalAlignment="Left" FontSize="28"
+                                      Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="WorkspaceHeroTitle" Text="Préparer une instance" Style="{StaticResource TitleTextBlockStyle}"
+                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="WorkspaceHeroDescription" Text="Créez une instance guidée ou vérifiez un fichier LotSizing existant."
+                                       TextWrapping="Wrap" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Spacing="12">
+                        <Border Padding="18" CornerRadius="10" BorderThickness="1"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE710;" FontSize="20" VerticalAlignment="Top" Margin="0,4,0,0"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <StackPanel Grid.Column="1" Spacing="6">
+                                    <TextBlock x:Name="CreateCardTitle" Text="Créer une instance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock x:Name="CreateCardDescription" Text="Définissez l’horizon, ajoutez les articles et les centres, puis renseignez les demandes."
+                                               TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Button x:Name="OpenGuidedEntry" Content="Ouvrir la saisie guidée" Click="OpenDraft" Style="{StaticResource AccentButtonStyle}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Padding="18" CornerRadius="10" BorderThickness="1"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE8E5;" FontSize="20" VerticalAlignment="Top" Margin="0,4,0,0"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <StackPanel Grid.Column="1" Spacing="6">
+                                    <TextBlock x:Name="ImportCardTitle" Text="Importer une instance" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock x:Name="ImportCardDescription" Text="Ouvrez un fichier XML LotSizing pour consulter ses données et ses diagnostics."
+                                               TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Button x:Name="HomeImportButton" Content="Choisir un fichier XML" Click="ImportInstance" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+            <Grid x:Name="ModelView" Visibility="Collapsed" Padding="24" RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Spacing="4">
+                    <TextBlock x:Name="ModelViewTitle" Text="Modèle mathématique" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Name="ModelStatus" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+                <CommandBar Grid.Row="1" DefaultLabelPosition="Right" HorizontalAlignment="Left">
+                    <AppBarButton x:Name="ModelParameters" Label="Paramètres" Icon="List" Click="SwitchModelView" />
+                    <AppBarButton x:Name="ModelConstraints" Label="Contraintes" Icon="Calculator" Click="SwitchModelView" />
+                    <AppBarButton x:Name="ModelViewMode" Label="OPL (.mod)" Icon="Document" Click="SwitchModelView" />
+                    <AppBarButton x:Name="ModelData" Label="Données (.dat)" Icon="Library" Click="SwitchModelView" />
+                    <AppBarButton x:Name="ModelRefreshButton" Icon="Refresh" Label="Actualiser" Click="RefreshModelClicked" />
+                    <AppBarButton x:Name="ModelCopy" Icon="Copy" Label="Copier le LaTeX" Click="CopyModelText" />
+                </CommandBar>
+                <Grid Grid.Row="2" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <ComboBox x:Name="ModelFamily" PlaceholderText="Famille de contraintes"
+                              AutomationProperties.Name="Famille de contraintes" HorizontalAlignment="Stretch"
+                              SelectionChanged="ModelFamilyChanged" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="ModelPrevious" Content="‹" AutomationProperties.Name="Page précédente" Click="ChangeModelPage" />
+                        <TextBlock x:Name="ModelPage" VerticalAlignment="Center" />
+                        <Button x:Name="ModelNext" Content="›" AutomationProperties.Name="Page suivante" Click="ChangeModelPage" />
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer Grid.Row="3" x:Name="ModelSurface" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              HorizontalContentAlignment="Stretch" />
+            </Grid>
+            <local:ImportedEditor x:Name="DraftView" Visibility="Collapsed" />
+            <local:ImportedEditor x:Name="CopyEditor" Visibility="Collapsed" />
+            <local:ImportedEditor x:Name="HelpDemoView" Visibility="Collapsed" />
+            <ScrollViewer x:Name="HelpCenter" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled"
+                          MaxWidth="1080" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch" SizeChanged="OnHelpCenterSizeChanged">
+                <StackPanel MaxWidth="1000" Padding="28" Spacing="16">
+                    <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="12" Padding="22">
+                        <StackPanel Spacing="8">
+                            <SymbolIcon Symbol="Help" HorizontalAlignment="Left" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="HelpCenterTitle" Text="Centre d’aide" Style="{StaticResource TitleTextBlockStyle}"
+                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="HelpCenterIntro" Text="Retrouvez une procédure ou ouvrez le parcours Kit Atlas." TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                    <TextBox x:Name="HelpSearch" PlaceholderText="Rechercher une action ou un terme métier" TextChanged="SearchHelp"
+                             AutomationProperties.Name="Rechercher dans l’aide" />
+                    <ContentControl x:Name="HelpArticle" HorizontalContentAlignment="Stretch" />
+                    <Grid x:Name="HelpResults" RowSpacing="10" ColumnSpacing="10" />
+                </StackPanel>
+            </ScrollViewer>
+            <Grid x:Name="ImportView" Visibility="Collapsed" MaxWidth="1000" Padding="40,30" RowSpacing="14">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="ImportViewTitle" Text="Instance importée" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Name="ImportDetails" Text="Choisissez un fichier XML LotSizing pour afficher son contenu." TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="EditImportedButton" Content="Ouvrir dans la saisie guidée" Click="EditImportedInstance"
+                                IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+                        <Button x:Name="WorkspaceImportButton" Content="Choisir un fichier XML" Click="ImportInstance" />
+                    </StackPanel>
+                    <InfoBar x:Name="ImportStatus" IsOpen="False" IsClosable="False" />
+                </StackPanel>
+                <Pivot x:Name="ImportSections" Grid.Row="1" Visibility="Collapsed">
+                    <PivotItem x:Name="ImportDiagnosticsTab" Header="Diagnostics">
+                        <ListView x:Name="ImportedDiagnostics">
+                            <ListView.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,6"/></DataTemplate></ListView.ItemTemplate>
+                        </ListView>
+                    </PivotItem>
+                    <PivotItem x:Name="ImportItemsTab" Header="Articles"><ListView x:Name="ImportedItems" /></PivotItem>
+                    <PivotItem x:Name="ImportCentersTab" Header="Centres">
+                        <Grid RowSpacing="10">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <ComboBox x:Name="ImportedCenters" Header="Centre de distribution" MinWidth="240" SelectionChanged="OnImportedCenterChanged" />
+                            <ComboBox x:Name="ImportedDemands" Grid.Row="1" Header="Demandes du centre par article" MinWidth="240"
+                                      SelectionChanged="OnImportedDemandChanged" />
+                            <ListView x:Name="ImportedPeriods" Grid.Row="2" Header="Quantités par période" />
+                        </Grid>
+                    </PivotItem>
+                </Pivot>
+            </Grid>
+            <Grid x:Name="XmlView" Visibility="Collapsed" Padding="28,24" RowSpacing="10">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="XmlViewTitle" Text="Éditeur XML" Style="{StaticResource TitleTextBlockStyle}" />
+                    <ToggleButton x:Name="LiveXmlButton" Content="Instance en cours" IsChecked="True" Click="ChangeXmlMode" />
+                    <Button x:Name="OpenButton" Content="Ouvrir un XML" Click="OpenXml" />
+                    <Button x:Name="ValidateButton" Content="Valider le XML" Click="ValidateXml" />
+                    <Button x:Name="EditInstanceXmlButton" Content="Modifier le XML de l’instance" Click="BeginInstanceXmlEdit" />
+                    <Button x:Name="ApplyInstanceXmlButton" Content="Vérifier et appliquer" Click="ApplyInstanceXmlEdit"
+                            Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" />
+                    <Button x:Name="CancelInstanceXmlButton" Content="Abandonner les retouches" Click="CancelInstanceXmlEdit"
+                            Visibility="Collapsed" />
+                </StackPanel>
+                <TextBox x:Name="XmlInput" Grid.Row="1" Header="XML de l’instance" AcceptsReturn="True" TextWrapping="NoWrap"
+                         FontFamily="Consolas" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                <WebView2 x:Name="XmlEditorSurface" Grid.Row="1" Visibility="Collapsed"
+                          AutomationProperties.Name="Éditeur de code XML" />
+                <InfoBar x:Name="Status" Grid.Row="2" IsOpen="True" IsClosable="False"
+                         Message="Ouvrez un fichier ou saisissez le XML de l’instance." />
+                <ListView x:Name="Diagnostics" Grid.Row="3" Header="Diagnostics" MaxHeight="165"
+                          SelectionMode="None" IsItemClickEnabled="True" ItemClick="GoToXmlDiagnostic">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,4">
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Visibility="{Binding Normal}" />
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Visibility="{Binding Critical}"
+                                           FontWeight="Bold" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+            </Grid>
+            <Border x:Name="HelpPane" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Stretch"
+                    Padding="14" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1,0,0,0">
+                <Grid RowSpacing="10">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock x:Name="HelpPaneTitle" Text="Aide de cette fiche" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                        <Button x:Name="HelpClose" Grid.Column="1" Click="HideHelpPane" AutomationProperties.Name="Fermer l’aide">
+                            <SymbolIcon Symbol="Cancel" />
+                        </Button>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+                        <ContentControl x:Name="HelpPaneContent" HorizontalContentAlignment="Stretch" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </NavigationView>
+</Window>
+
+
+

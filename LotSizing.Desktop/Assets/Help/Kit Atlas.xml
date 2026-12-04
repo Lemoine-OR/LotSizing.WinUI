@@ -1,0 +1,104 @@
+<lotSizingInstance instanceId="bd2fdc1b-9e2d-48db-8672-e99018cb7217" name="Démonstration Kit Atlas" createdBy="" formatVersion="1.0">
+  <closedLoopReturnStreams />
+  <description />
+  <sourceInformation>Exemple pédagogique LotSizing</sourceInformation>
+  <createdAtUtc>2026-11-30T20:56:57.4082133Z</createdAtUtc>
+  <modifiedAtUtc>2026-11-30T20:56:57.4082133Z</modifiedAtUtc>
+  <supplyChain planningHorizon="12" transportFormatVersion="2">
+    <items>
+      <item id="1" name="Kit Atlas" billOfMaterialsLevel="0" />
+    </items>
+    <componentRequirements />
+    <plants>
+      <plant id="1" name="Usine Lille">
+  <warehouse name="Stock Lille" />
+  <workCenters><workCenter id="1" name="Assemblage final"><capacityConstraint><values>80</values><values>85</values><values>80</values><values>90</values><values>85</values><values>80</values><values>88</values><values>90</values><values>86</values><values>80</values><values>85</values><values>90</values></capacityConstraint></workCenter></workCenters>
+  <manufacturedItemIds><itemId>1</itemId></manufacturedItemIds>
+</plant>
+    </plants>
+    <standaloneWarehouses>
+      <standaloneWarehouse id="101" name="Hub Centre" />
+    </standaloneWarehouses>
+    <suppliers>
+      <supplier id="1" name="Métal Nord" />
+    </suppliers>
+    <distributionCenters>
+      <distributionCenter id="1" name="Dépôt Paris" />
+    </distributionCenters>
+    <transportResources>
+      <transportResource id="1" name="Camion régional" />
+    </transportResources>
+    <inventories>
+      <inventory itemId="1" initialInventory="0">
+        <warehouse kind="plantWarehouse" id="1" />
+      </inventory>
+      <inventory itemId="1" initialInventory="0">
+        <warehouse kind="standaloneWarehouse" id="101" />
+      </inventory>
+    </inventories>
+    <demands>
+      <demand distributionCenterId="1" itemId="1">
+        <quantities>24</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+        <quantities>0</quantities>
+      </demand>
+    </demands>
+    <salesOptions />
+    <distributionCenterSourcings>
+      <distributionCenterSourcing distributionCenterId="1" itemId="1">
+        <warehouse kind="standaloneWarehouse" id="101" />
+      </distributionCenterSourcing>
+    </distributionCenterSourcings>
+    <supplierDeliveries>
+      <supplierDelivery supplierId="1" itemId="1" leadTime="0">
+        <warehouse kind="standaloneWarehouse" id="101" />
+      </supplierDelivery>
+    </supplierDeliveries>
+    <productionRoutings>
+      <productionRouting id="1" itemId="1" plantId="1" leadTime="1">
+  <workCenters><workCenterReference plantId="1" workCenterId="1" /></workCenters>
+</productionRouting>
+    </productionRoutings>
+    <productionCharacteristics>
+      <productionCharacteristic itemId="1">
+  <workCenter plantId="1" workCenterId="1" />
+  <unitCapacityConsumption><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values><values>2</values></unitCapacityConsumption>
+</productionCharacteristic>
+    </productionCharacteristics>
+    <transportLanes>
+      <transportLane id="1">
+        <origin kind="plantWarehouse" id="1" />
+        <destination kind="standaloneWarehouse" id="101" />
+      </transportLane>
+    </transportLanes>
+    <transportAssignments>
+      <transportAssignment laneId="1" transportResourceId="1" leadTime="1" />
+    </transportAssignments>
+  </supplyChain>
+  <productStructure declaredType="unknown" detectedType="unknown" checkStatus="notAnalyzed" hasCycle="false" maximumDepth="0" analyzerVersion="" supplyChainFingerprint="">
+    <rootItemIds />
+    <leafItemIds />
+    <sharedComponentItemIds />
+    <analyzedAtUtc p3:nil="true" xmlns:p3="http://www.w3.org/2001/XMLSchema-instance" />
+    <analysisComment />
+  </productStructure>
+  <problemClassification status="notAnalyzed" primaryProblemTypeCode="" primaryProblemTypeName="" classifierVersion="" catalogName="" catalogVersion="" supplyChainFingerprint="">
+    <features itemCount="0" planningHorizon="0" plantCount="0" workCenterCount="0" warehouseCount="0" supplierCount="0" distributionCenterCount="0" transportResourceCount="0" productStructureRelationshipCount="0" maximumProductStructureDepth="0" productStructureType="unknown" hasDemand="false" hasDeterministicDemand="false" hasTimeVaryingDemand="false" hasInitialInventory="false" hasSafetyStockRequirements="false" hasBacklogging="false" hasLostSales="false" hasProduction="false" hasProductionCapacityConstraints="false" hasSharedProductionCapacity="false" hasTimeVaryingProductionCapacity="false" hasSetupCosts="false" hasSetupTimes="false" hasStartUpCosts="false" hasStartUpTimes="false" hasProductionLeadTimes="false" hasMinimumLotSizes="false" hasMaximumLotSizes="false" hasLotSizeMultiples="false" hasAdditionalProductionCapacity="false" hasAdditionalWarehouseCapacity="false" hasAdditionalTransportCapacity="false" hasPurchasing="false" hasSupplierCapacityConstraints="false" hasSupplierLeadTimes="false" hasTransportation="false" hasTransportCapacityConstraints="false" hasTransportLeadTimes="false" hasDistribution="false" hasWarehouseCapacityConstraints="false" isMultiSite="false" hasFinancialConstraints="false" hasMultipleObjectives="false" objectiveCriterionCount="1" primaryObjectiveKind="Economic" objectiveAggregationMode="Single" hasIntegratedScheduling="false" schedulingBucketMode="Unspecified" hasInitialSetupState="false" hasSetupCarryOver="false" hasSequenceDependentChangeoverTimes="false" hasSequenceDependentChangeoverCosts="false" hasMaximumSetupCountConstraints="false" smallBucketProductionMode="Unspecified" schedulingResourceCount="0" hasMaximumProducedItemCountConstraint="false" maximumProducedItemCountPerBucket="0" maximumSetupTransitionsPerBucket="0" microPeriodLengthMode="Unspecified" microPeriodAssignmentMode="Unspecified" hasExplicitMicroPeriodGrid="false" totalMicroPeriodCount="0" maximumMicroPeriodCountPerMacroPeriod="0" hasVariableMicroPeriodCount="false" hasGroupingConstraints="false" setupCarryOverPolicy="Unspecified" hasProductionSetupFamilies="false" hasProductionSetupFamilyTimes="false" />
+    <classifiedAtUtc p3:nil="true" xmlns:p3="http://www.w3.org/2001/XMLSchema-instance" />
+    <matches />
+    <unclassifiedFeatureCodes />
+    <warnings />
+    <errors />
+    <comment />
+  </problemClassification>
+  <comment />
+</lotSizingInstance>

@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --toolbar: #f8f9fb;
+  --text: #182333;
+  --muted: #526073;
+  --border: #e0e5ed;
+  --button-hover: #eaf0f7;
+  --active: #f0f6fe;
+  --selection: #c9def9;
+  --tag: #174d98;
+  --attribute: #83401a;
+  --value: #136647;
+  --comment: #57677b;
+  --invalid: #a42128;
+
+  background: var(--background);
+  color: var(--text);
+  font: 13px "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #1b212b;
+    --toolbar: #242d3a;
+    --text: #edf1f6;
+    --muted: #a8b6c8;
+    --border: #3d4959;
+    --button-hover: #34465d;
+    --active: #283749;
+    --selection: #344e74;
+    --tag: #9cc7ff;
+    --attribute: #ffbd85;
+    --value: #90dbb5;
+    --comment: #afbacb;
+    --invalid: #ffa4a8;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--toolbar);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar button {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  padding: 3px 10px;
+}
+
+.toolbar button:hover {
+  background: var(--button-hover);
+}
+
+.toolbar button:focus-visible {
+  outline: 2px solid var(--tag);
+  outline-offset: 1px;
+}
+
+#editor {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+#editor .cm-editor {
+  height: 100%;
+}
+
+#editor .cm-scroller {
+  font: 13px/1.5 Consolas, "Cascadia Mono", monospace;
+  overflow: auto;
+}
+
+#editor .cm-gutters,
+#editor .cm-panels {
+  background: var(--toolbar);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+#editor .cm-activeLine,
+#editor .cm-activeLineGutter {
+  background: var(--active);
+}
+
+#editor .cm-selectionBackground,
+#editor .cm-focused .cm-selectionBackground {
+  background: var(--selection);
+}
+
+#editor .cm-cursor {
+  border-left-color: var(--text);
+}
+
+#editor .cm-foldPlaceholder {
+  border-color: var(--border);
+  color: var(--tag);
+  background: var(--toolbar);
+}
+.cm-editor .xml-validation-error,
+.cm-editor .xml-validation-error * {
+  color: var(--invalid) !important;
+  font-weight: 700;
+}

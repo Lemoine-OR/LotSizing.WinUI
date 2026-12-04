@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="LotSizing.Desktop/LotSizing.Desktop.csproj" />
+  <Project Path="LotSizing.Validation/LotSizing.Validation.csproj" />
+  <Project Path="LotSizing.Validation.Tests/LotSizing.Validation.Tests.csproj" />
+  <Folder Name="/Modèle de référence/">
+    <Project Path="dependencies/LotSizingDataModel/LotSizingDataModel.Core/LotSizingDataModel.Core.csproj" />
+    <Project Path="dependencies/LotSizingDataModel/LotSizingDataModel.Solution/LotSizingDataModel.Solution.csproj" />
+    <Project Path="dependencies/LotSizingDataModel/LotSizingDataModel.Instance/LotSizingDataModel.Instance.csproj" />
+    <Project Path="dependencies/LotSizingDataModel/LotSizingDataModel.Solver/LotSizingDataModel.Solver.csproj" />
+  </Folder>
+</Solution>
+
