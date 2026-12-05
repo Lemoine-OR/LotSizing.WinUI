@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/Lemoine-OR/LotSizing.WinUI/releases/latest/download/LotSizing-Setup-x64.exe"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%20x64%20Setup-2EA44F?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Windows Setup"></a>
+  <a href="https://github.com/Lemoine-OR/LotSizing.WinUI/releases/latest/download/LotSizing-Setup-x86.exe"><img src="https://img.shields.io/badge/DOWNLOAD-Windows%20x86%20Setup-2EA44F?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Windows 32-bit Setup"></a>
   <a href="docs/installation.md"><img src="https://img.shields.io/badge/DOCUMENTATION-Installation%20and%20build-0969DA?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Installation and build documentation"></a>
 </p>
 
@@ -44,7 +45,7 @@ The built-in checks validate instance data. Plan feasibility is a separate step 
 
 ## Install on Windows
 
-Download **LotSizing-Setup-x64.exe** from the latest release and run it with administrator approval. The offline installer includes .NET and Windows App SDK, with bundled Microsoft redistributables for Visual C++ and WebView2 when needed. The Setup is unsigned. The release includes the SHA-256 checksum. Installation and launch were tested on Windows 11 x64.
+Download **LotSizing-Setup-x64.exe** for 64-bit Windows or **LotSizing-Setup-x86.exe** for 32-bit Windows from the latest release, then run Setup with administrator approval. The offline installer includes .NET and Windows App SDK, with bundled Microsoft redistributables for Visual C++ and WebView2 when needed. The Setup is unsigned. The release includes the SHA-256 checksum. Installation and launch were tested on Windows 11 x64.
 
 Pour démarrer en français, lancez **LotSizing** depuis le menu Démarrer. Sélectionnez **Saisie guidée** pour créer une instance ou **Instance importée** pour ouvrir un XML existant.
 
